@@ -56,7 +56,8 @@ def build_report(data, evidence_source):
         lines.append(f"- {safe(result['case_id'])}：{safe(', '.join(result.get('evidence', [])) or '未執行')}")
     lines += ["", "Cleanup：待依 runner／人工紀錄核對。", "", "## 6. 風險與建議", "",
               "補列未測範圍、來源缺口、尚未排除缺陷。Runner 失敗或 evidence 不完整時不得直接升級為 Final。",
-              "", "## 7. 交付與簽核", "", "Draft；未記錄正式交付或 Release approval。", ""]
+              "", "### 版本比較與後續行動", "待填基準版、共同範圍、差異決議、改善期限與回退條件。", "",
+              "## 7. 交付與簽核", "", "Draft；未記錄正式交付或 Release approval。", ""]
     return "\n".join(lines)
 
 

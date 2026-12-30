@@ -1,0 +1,25 @@
+{
+  "title": "[功能原名] 具體問題",
+  "summary": "待填",
+  "bug_type": "",
+  "environment": "",
+  "build": "",
+  "severity": "",
+  "priority": "",
+  "module": "",
+  "name_source": "",
+  "related_test_cases": [],
+  "preconditions": [],
+  "reproduce_steps": [],
+  "actual_result": "",
+  "expected_result": "",
+  "expected_source": "",
+  "frequency": "",
+  "impact": "",
+  "evidence": [],
+  "tracker": {
+    "destination": null,
+    "parent": null
+  },
+  "status": "Draft"
+}

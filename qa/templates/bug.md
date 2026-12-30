@@ -18,3 +18,6 @@
 短 excerpt、時間與相對檔案路徑；不貼整段敏感 payload。
 ## 複驗
 修復版本、Case ID、結果、evidence、cleanup。
+
+## 轉交前核對
+開頭放一段 50 字內摘要。記錄功能原名來源、類型、影響與重現次數。結構化交接見 [JSON 草稿](bug-draft.json)。跨團隊未確認歸屬時維持 Draft。

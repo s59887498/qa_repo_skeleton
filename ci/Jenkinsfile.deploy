@@ -1,0 +1,45 @@
+// Private, trusted QA checkout only. Configure the target on the dedicated agent.
+pipeline {
+    agent { label 'qa-stage' }
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 15, unit: 'MINUTES')
+        skipDefaultCheckout(true)
+    }
+    parameters {
+        string(name: 'DEPLOY_SHA', defaultValue: '', description: 'Full application revision')
+    }
+    stages {
+        stage('Preflight') {
+            steps {
+                deleteDir()
+                checkout scm
+                sh '''
+                    set -eu
+                    test "${#DEPLOY_SHA}" -eq 40
+                    echo "$DEPLOY_SHA" | grep -Eq '^[0-9a-f]{40}$'
+                    test -n "$QA_BASE_URL"
+                    git rev-parse HEAD > qa-revision.txt
+                    printf '%s\n' "$DEPLOY_SHA" > requested-revision.txt
+                    python3 -m venv .venv
+                    .venv/bin/python -m pip install -e .
+                '''
+            }
+        }
+        stage('Stage read-only smoke') {
+            steps {
+                sh '''
+                    .venv/bin/python -m pytest automation/tests/live --run-live -q \
+                      --junitxml=artifacts/junit.xml --results-json=artifacts/results.json
+                    .venv/bin/python scripts/check_gate.py artifacts/results.json LIVE-001
+                '''
+            }
+        }
+    }
+    post {
+        always {
+            archiveArtifacts artifacts: '*-revision.txt,artifacts/results.json,artifacts/junit.xml', allowEmptyArchive: true
+            junit testResults: 'artifacts/junit.xml', allowEmptyResults: false
+        }
+    }
+}

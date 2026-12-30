@@ -12,3 +12,4 @@ JSON 是此模板的機器來源；`python scripts/export_cases.py <cases.json> 
 主執行文件是 Readable View，每步都能單獨操作並看出結果；Case Index 僅作 scope 索引。前置條件與 cleanup 需包含在輸出。
 執行 `python scripts/validate_testcases.py <Readable.xlsx> --warnings-as-errors`；格式通過後仍需確認語意／來源，不宣稱自動完成 review。
 參見 `docs/artifacts.md` 的人讀交付檢查。
+先查 qa/knowledge/README.md 選技法。重構給 RD 用 qa/templates/tdd-case.md，E2E 用 Readable。自動化交接另以 scripts/export_handoff.py 產生待審工作簿。
