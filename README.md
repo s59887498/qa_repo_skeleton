@@ -1,8 +1,28 @@
-# QA Repo Skeleton
+# QA AI Workflow Team · QA Repo Skeleton
 
 可帶到下一個專案的 QA 工作底座：AI Agent、Skills、測試設計、文件產生、pytest API／Playwright UI／Protocol 範例、回歸分層、壓測及 CI。
 
 此 repo 不含任何公司的實際需求、帳密、客戶／設備資料、內部服務網址或歷史測試結果。`Demo Catalog` 是虛構的本機示範系統。測試通過只代表模板可運作。
+
+## 用一個功能帶新團隊跑完第一輪
+
+[顧問導入與雙 AI 練習](docs/consulting.md) · [重構驗收](docs/refactoring.md) · [QA 知識庫](qa/knowledge/README.md) · [Jenkins 部署回歸](docs/jenkins.md)
+
+先用 Demo Catalog 練習，再在私有副本接入產品。Claude Code 從 [CLAUDE.md](CLAUDE.md) 進入，Codex 從 [AGENTS.md](AGENTS.md) 進入。兩者共用同一份 Skills，交接靠檔案與版本紀錄。
+
+| 你現在要做什麼 | 直接使用 |
+|---|---|
+| 確認新功能或重構範圍 | [一般計畫](qa/templates/test-plan.md) / [ATDD](qa/templates/atdd-plan.md) / [TDD](qa/templates/tdd-case.md) |
+| 把案例交給自動化 | [七頁交接工作簿](qa/templates/automation-handoff.md) / [進度交接](operations/handoff-template.md) |
+| 整理缺陷與放行建議 | [Bug](qa/templates/bug.md) / [JSON 草稿](qa/templates/bug-draft.json) / [測試報告](qa/templates/test-report.md) |
+
+安裝下方依賴後可執行：
+
+```sh
+python scripts/export_handoff.py qa/examples/catalog-cases.json artifacts/Handoff.xlsx
+python scripts/export_docx.py qa/templates/test-plan.md artifacts/Plan.docx
+python scripts/export_docx.py qa/templates/test-report.md artifacts/Report.docx
+```
 
 ## 5 分鐘試跑
 
@@ -103,7 +123,7 @@ python scripts/export_docx.py artifacts/report.md artifacts/report.docx
 python scripts/export_docx.py qa/templates/test-plan.md artifacts/plan-template.docx
 ```
 
-Excel 保留 `README_使用說明`、`Case Index`、`Readable View` 三張表；Word 保留七章測試計劃／報告的內容架構。新產物是 Draft，正式交付需依 [文件規則](docs/artifacts.md) 檢查來源、內容與版面。
+Excel 保留 `README_使用說明`、`Case Index`、`Readable View` 三張表；Word 保留九章測試計畫與七章報告的內容架構。新產物是 Draft，正式交付需依 [文件規則](docs/artifacts.md) 檢查來源、內容與版面。
 所有工具只依輸入產生本機檔案，不自動發布、寄信、開 Bug 或覆寫外部工作簿。
 
 ## 接入下一個專案

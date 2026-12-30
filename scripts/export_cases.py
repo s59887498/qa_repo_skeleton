@@ -44,19 +44,23 @@ def export_cases(source, destination):
     readme.append(["前置條件與 cleanup 在每個 step row 保留；來源是 JSON 的 source 欄位。"])
     readme.column_dimensions["A"].width = 105
     index = workbook.create_sheet("Case Index")
-    index.append(["Test Case ID", "Title", "Module", "Priority", "Step Count", "State", "Tags", "Source", "Notes"])
+    index.append(["Test Case ID", "Title", "Module", "Priority", "Step Count", "State", "Tags", "Source", "Notes", "Owner", "Estimate"])
     readable = workbook.create_sheet("Readable View")
     readable.append(["逐步執行；每一列均有預期結果。此檔是設計交付，沒有實測結果。"])
-    readable.append(["Test Case ID", "Title", "Preconditions", "Step #", "Steps", "Expected Result", "Cleanup", "Source"])
+    readable.append(["Test Case ID", "Title", "Preconditions", "Step #", "Steps", "Expected Result", "Cleanup", "Source",
+                     "Module", "Priority", "State", "Owner", "Estimate", "Tags"])
     for case in cases:
         index.append([case["id"], case["title"], case["module"], case["priority"], len(case["steps"]),
-                      "Not Started", ",".join(case["tags"]), case["source"], case.get("notes", "")])
+                      "Not Started", ",".join(case["tags"]), case["source"], case.get("notes", ""),
+                      case.get("owner"), case.get("estimate")])
         for step_number, step in enumerate(case["steps"], 1):
             readable.append([case["id"], case["title"], case["preconditions"], step_number,
-                             step["action"], step["expected"], case["cleanup"], case["source"]])
+                             step["action"], step["expected"], case["cleanup"], case["source"],
+                             case["module"], case["priority"], "Not Started", case.get("owner"),
+                             case.get("estimate"), ",".join(case["tags"])])
     for sheet, header_row, widths in [
-        (index, 1, [18, 34, 18, 14, 14, 18, 32, 50, 42]),
-        (readable, 2, [18, 32, 42, 10, 52, 52, 42, 50]),
+        (index, 1, [18, 34, 18, 14, 14, 18, 32, 50, 42, 20, 16]),
+        (readable, 2, [18, 32, 42, 10, 52, 52, 42, 50, 24, 16, 18, 20, 16, 32]),
     ]:
         sheet.freeze_panes = f"C{header_row + 1}"
         sheet.auto_filter.ref = f"A{header_row}:{get_column_letter(sheet.max_column)}{sheet.max_row}"

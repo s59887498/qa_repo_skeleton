@@ -13,3 +13,6 @@
 - 專案測試／複驗的可交接點，依 `operations/README.md` 新增進度檔。框架單元測試不冒充產品測試。
 - 使用者要求完整 QA Cycle 或三個角色協作時，根 Agent 先委派 `qa_leader` 做 Gate，再依範圍分派 `manual_qa`、`automation_qa`，最後回 Leader review；遵守 `.agents/skills/qa-workflow/references/team.md`。單一交付物不強制拆分。
 - 同一檔案／外部 task 同時間只有一個 writer。工作中不得撤銷其他人的變更。每次交接包含 Gate、outputs、evidence、defects、blockers、next owner/action。
+
+## 顧問導入與交接
+雙 AI 或新團隊先看 [導入指南](docs/consulting.md)。重構採 [ATDD 路線](docs/refactoring.md)，驗收規則納入 [知識庫](qa/knowledge/README.md)。部署回歸先確認 [執行邊界](docs/jenkins.md)。
